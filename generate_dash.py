@@ -3,8 +3,8 @@ from PIL import Image, ImageDraw, ImageFont
 from datetime import datetime
 
 # --- CONFIGURATION ---
-TODOIST_TOKEN = 'your_todoist_api_key_here'
-WEATHER_KEY = 'your_openweather_api_key_here'
+TODOIST_TOKEN = '8bea153f4a512e0312304f3d7916e216f2ab1b35'
+WEATHER_KEY = 'b3b0ed3dfd21ee62e3d40167031d79fe'
 CITY = 'Winston-Salem'
 FONT_PATH = 'JosefinSans-Regular.ttf'
 
