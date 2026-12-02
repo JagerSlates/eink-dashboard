@@ -9,33 +9,36 @@ CITY = 'Winston-Salem'
 FONT_PATH = 'JosefinSans-Regular.ttf'
 
 def fetch_weather():
-    url = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={WEATHER_KEY}&units=imperial"
-    response = requests.get(url).json()
     try:
+        url = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={WEATHER_KEY}&units=imperial"
+        response = requests.get(url).json()
         temp = round(response['main']['temp'])
         desc = response['weather'][0]['description'].title()
         return f"{temp}°F - {desc}"
     except:
-        return "Weather Unavailable"
+        return "Weather Unavailable (Waiting for API Key)"
 
 def fetch_tasks():
-    headers = {"Authorization": f"Bearer {TODOIST_TOKEN}"}
-    response = requests.get("https://api.todoist.com/rest/v2/tasks", headers=headers).json()
     try:
-        # Grab the first 8 tasks
+        headers = {"Authorization": f"Bearer {TODOIST_TOKEN}"}
+        response = requests.get("https://api.todoist.com/rest/v2/tasks", headers=headers).json()
         return [task['content'] for task in response[:8]]
     except:
-        return ["No tasks today", "Or API key is missing"]
+        return ["No tasks today", "(Waiting for API key)"]
 
 def generate_image():
-    # 1. Create a blank 1404x1872 white canvas (reMarkable 2 resolution)
+    # 1. Create a blank 1404x1872 white canvas
     img = Image.new('L', (1404, 1872), color=255)
     draw = ImageDraw.Draw(img)
     
-    # 2. Load the Josefin Sans font
-    font_large = ImageFont.truetype(FONT_PATH, 120)
-    font_medium = ImageFont.truetype(FONT_PATH, 70)
-    font_small = ImageFont.truetype(FONT_PATH, 50)
+    # 2. Load the font
+    try:
+        font_large = ImageFont.truetype(FONT_PATH, 120)
+        font_medium = ImageFont.truetype(FONT_PATH, 70)
+        font_small = ImageFont.truetype(FONT_PATH, 50)
+    except Exception as e:
+        print(f"CRASH: I cannot find the font file named {FONT_PATH}")
+        return
 
     # 3. Draw Date & Time
     now = datetime.now()
